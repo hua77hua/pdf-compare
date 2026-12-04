@@ -1,6 +1,6 @@
 // 離線快取外殼：第二次起開頁直接從手機快取秒開，不用等伺服器（PythonAnywhere 每個請求約 1 秒）。
 // 首頁 HTML 採「先給舊的、背景更新」；有新版時通知頁面自動重新載入一次。API 一律走網路。
-const CACHE = 'tk-shell-v1';
+const CACHE = 'tk-shell-v2';
 
 self.addEventListener('install', e => {
   self.skipWaiting();
