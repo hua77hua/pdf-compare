@@ -4,51 +4,51 @@
 // ═══════════════════════════════════════════════
 
 // AppleCare+：fee 專案費、yrs 保固年限、ded 意外損害自負額 [[說明, 金額]]、battery 電池原廠維修價、repair 其他損壞原廠維修價
-const WC_IPHONE_DED = [['螢幕或背面玻璃', 900], ['其他損害', 3200]];
+const WC_IPHONE_DED = [['螢幕、背板損害', 900], ['其他損害', 3200]];
 const WC_DUO_DED    = [['內螢幕保護層', 690], ['表層損壞', 1700], ['外螢幕或機背玻璃', 900], ['內螢幕維修或其他損壞', 3200]];
-const WC_IPAD_DED   = [['僅螢幕', 900], ['iPad 其他損害', 3200], ['Apple Pencil 與鍵盤', 900]];
-const WC_MAC_DED    = [['螢幕單獨損壞', 3200], ['其他損害', 9600]];
+const WC_IPAD_DED   = [['螢幕、背板', 900], ['其他損害', 3200], ['Apple Pencil / 鍵盤', 900]];
+const WC_MAC_DED    = [['螢幕、機身外部', 3200], ['其他損害', 9600]];
+const MAC_REP = '主機板、螢幕、硬碟等：$10,000 以上';
 let WC_APPLECARE = [
   // iPhone（2 年）
-  { cat: 'iPhone', name: 'iPhone Duo',        fee: 10490, yrs: 2, ded: WC_DUO_DED, battery: 7950, repair: '其他損壞 $7,390 ~ $56,190；機背玻璃維修 $6,290' },
-  { cat: 'iPhone', name: 'iPhone 18 Pro Max', fee: 6990, yrs: 2, ded: WC_IPHONE_DED, battery: 4490, repair: '$12,290 ~ $32,690' },
-  { cat: 'iPhone', name: 'iPhone 18 Pro',     fee: 6990, yrs: 2, ded: WC_IPHONE_DED, battery: 4490, repair: '$10,790 ~ $31,190' },
-  { cat: 'iPhone', name: 'iPhone Air',        fee: 6990, yrs: 2, ded: WC_IPHONE_DED, battery: 4150, repair: '$10,790 ~ $26,390' },
-  { cat: 'iPhone', name: 'iPhone 17 / 16',    fee: 5490, yrs: 2, ded: WC_IPHONE_DED, battery: 3350, repair: '$8,990 ~ $22,490' },
-  { cat: 'iPhone', name: 'iPhone 17e',        fee: 4490, yrs: 2, ded: WC_IPHONE_DED, battery: 3350, repair: '$7,890 ~ $18,190' },
+  { cat: 'iPhone', name: 'iPhone Duo',        fee: 10490, yrs: 2, ded: WC_IPHONE_DED, battery: null, repair: '$5,100 ~ $29,800' },
+  { cat: 'iPhone', name: 'iPhone 18 Pro Max', fee: 6990, yrs: 2, ded: WC_IPHONE_DED, battery: null, repair: '$5,100 ~ $29,800' },
+  { cat: 'iPhone', name: 'iPhone 18 Pro',     fee: 6990, yrs: 2, ded: WC_IPHONE_DED, battery: null, repair: '$5,100 ~ $29,800' },
+  { cat: 'iPhone', name: 'iPhone Air',        fee: 6990, yrs: 2, ded: WC_IPHONE_DED, battery: null, repair: '$5,100 ~ $29,800' },
+  { cat: 'iPhone', name: 'iPhone 17',         fee: 5490, yrs: 2, ded: WC_IPHONE_DED, battery: null, repair: '$5,100 ~ $29,800' },
+  { cat: 'iPhone', name: 'iPhone 17e',        fee: 4490, yrs: 2, ded: WC_IPHONE_DED, battery: null, repair: '$5,100 ~ $29,800' },
   // iPad（2 年）
-  { cat: 'iPad', name: 'iPad Pro 11" (M5)', fee: 5190, yrs: 2, ded: WC_IPAD_DED, battery: 5950, repair: '$33,890 ~ $35,890' },
-  { cat: 'iPad', name: 'iPad Pro 13" (M5)', fee: 5890, yrs: 2, ded: WC_IPAD_DED, battery: 6790, repair: '$38,890 ~ $40,890' },
-  { cat: 'iPad', name: 'iPad Air 11" (M4)', fee: 2890, yrs: 2, ded: WC_IPAD_DED, battery: 4290, repair: '$18,290 ~ $20,490' },
-  { cat: 'iPad', name: 'iPad Air 13" (M4)', fee: 3590, yrs: 2, ded: WC_IPAD_DED, battery: 4990, repair: '$23,790 ~ $25,290' },
-  { cat: 'iPad', name: 'iPad mini (A20 Pro)', fee: 2690, yrs: 2, ded: WC_IPAD_DED, battery: 3990, repair: '$17,590 ~ $19,090' },
-  { cat: 'iPad', name: 'iPad (A16)',        fee: 2490, yrs: 2, ded: WC_IPAD_DED, battery: 3990, repair: '$12,890 ~ $14,590' },
+  { cat: 'iPad', name: 'iPad Pro 11" (M5)', fee: 5590, yrs: 2, ded: WC_IPAD_DED, battery: null, repair: '$9,090 ~ $39,800' },
+  { cat: 'iPad', name: 'iPad Pro 13" (M5)', fee: 6290, yrs: 2, ded: WC_IPAD_DED, battery: null, repair: '$9,090 ~ $39,800' },
+  { cat: 'iPad', name: 'iPad Air 11" (M4)', fee: 3090, yrs: 2, ded: WC_IPAD_DED, battery: null, repair: '$9,090 ~ $39,800' },
+  { cat: 'iPad', name: 'iPad Air 13" (M4)', fee: 3790, yrs: 2, ded: WC_IPAD_DED, battery: null, repair: '$9,090 ~ $39,800' },
+  { cat: 'iPad', name: 'iPad mini (A20 Pro)', fee: 2690, yrs: 2, ded: WC_IPAD_DED, battery: null, repair: '$9,090 ~ $39,800' },
+  { cat: 'iPad', name: 'iPad (A16)',        fee: 2690, yrs: 2, ded: WC_IPAD_DED, battery: null, repair: '$9,090 ~ $39,800' },
   // Mac（3 年）
-  { cat: 'Mac', name: 'MacBook Neo 13" (A18 Pro)', fee: 4990,  yrs: 3, ded: [['螢幕單獨損壞', 1590], ['其他損害', 4990]], battery: 4890, repair: '主機、螢幕、硬碟等依原廠報價' },
-  { cat: 'Mac', name: 'MacBook Pro 14" (M6)',            fee: 10790, yrs: 3, ded: WC_MAC_DED, battery: 7410, repair: '主機、螢幕、硬碟等依原廠報價' },
-  { cat: 'Mac', name: 'MacBook Pro 14" (M5 Pro/Max)',    fee: 12790, yrs: 3, ded: WC_MAC_DED, battery: 7410, repair: '主機、螢幕、硬碟等依原廠報價' },
-  { cat: 'Mac', name: 'MacBook Pro 14" (PROLED XDR)',    fee: 14590, yrs: 3, ded: WC_MAC_DED, battery: 7410, repair: '主機、螢幕、硬碟等依原廠報價' },
-  { cat: 'Mac', name: 'MacBook Pro 16"',                 fee: 13490, yrs: 3, ded: WC_MAC_DED, battery: 8090, repair: '主機、螢幕、硬碟等依原廠報價' },
-  { cat: 'Mac', name: 'MacBook Pro 16" (PROLED XDR)',    fee: 17490, yrs: 3, ded: WC_MAC_DED, battery: 8090, repair: '主機、螢幕、硬碟等依原廠報價' },
-  { cat: 'Mac', name: 'MacBook Air 13" (M5)', fee: 6790, yrs: 3, ded: WC_MAC_DED, battery: 5790, repair: '主機、螢幕、硬碟等依原廠報價' },
-  { cat: 'Mac', name: 'MacBook Air 15" (M5)', fee: 7790, yrs: 3, ded: WC_MAC_DED, battery: 6390, repair: '主機、螢幕、硬碟等依原廠報價' },
-  { cat: 'Mac', name: 'iMac 24" (M6)',     fee: 6790,  yrs: 3, ded: WC_MAC_DED, battery: null, repair: '依原廠報價' },
-  { cat: 'Mac', name: 'Mac mini',          fee: 3490,  yrs: 3, ded: WC_MAC_DED, battery: null, repair: '依原廠報價' },
-  { cat: 'Mac', name: 'Mac Studio',        fee: 5790,  yrs: 3, ded: WC_MAC_DED, battery: null, repair: '依原廠報價' },
-  { cat: 'Mac', name: 'Studio Display (2026)', fee: 4990, yrs: 3, ded: WC_MAC_DED, battery: null, repair: '依原廠報價', noJc: true },
-  { cat: 'Mac', name: 'Studio Display XDR',    fee: 9990, yrs: 3, ded: WC_MAC_DED, battery: null, repair: '依原廠報價', noJc: true },
+  { cat: 'Mac', name: 'MacBook Neo 13" (A18 Pro)', fee: 5490,  yrs: 3, ded: [['螢幕、機身外部', 1590], ['其他損害', 4990]], battery: null, repair: MAC_REP },
+  { cat: 'Mac', name: 'MacBook Pro 14" (M6)',            fee: 10790, yrs: 3, ded: WC_MAC_DED, battery: null, repair: MAC_REP },
+  { cat: 'Mac', name: 'MacBook Pro 14" (M5 Pro/Max)',    fee: 12790, yrs: 3, ded: WC_MAC_DED, battery: null, repair: MAC_REP },
+  { cat: 'Mac', name: 'MacBook Pro 14" (PROLED XDR)',    fee: 14590, yrs: 3, ded: WC_MAC_DED, battery: null, repair: MAC_REP },
+  { cat: 'Mac', name: 'MacBook Pro 16" (M5 Pro/Max)',    fee: 15490, yrs: 3, ded: WC_MAC_DED, battery: null, repair: MAC_REP },
+  { cat: 'Mac', name: 'MacBook Pro 16" (PROLED XDR)',    fee: 17490, yrs: 3, ded: WC_MAC_DED, battery: null, repair: MAC_REP },
+  { cat: 'Mac', name: 'MacBook Air 13" (M5)', fee: 7790, yrs: 3, ded: WC_MAC_DED, battery: null, repair: MAC_REP },
+  { cat: 'Mac', name: 'MacBook Air 15" (M5)', fee: 8890, yrs: 3, ded: WC_MAC_DED, battery: null, repair: MAC_REP },
+  { cat: 'Mac', name: 'iMac 24" (M6)',     fee: 6790,  yrs: 3, ded: WC_MAC_DED, battery: null, repair: MAC_REP },
+  { cat: 'Mac', name: 'Mac mini',          fee: 3890,  yrs: 3, ded: WC_MAC_DED, battery: null, repair: MAC_REP },
+  { cat: 'Mac', name: 'Mac Studio',        fee: 6790,  yrs: 3, ded: WC_MAC_DED, battery: null, repair: MAC_REP },
+  { cat: 'Mac', name: 'Studio Display',     fee: 4290, yrs: 3, ded: WC_MAC_DED, battery: null, repair: MAC_REP, noJc: true },
+  { cat: 'Mac', name: 'Studio Display XDR', fee: 9990, yrs: 3, ded: WC_MAC_DED, battery: null, repair: MAC_REP, noJc: true },
   // Watch（2 年）
-  { cat: 'Watch', name: 'Apple Watch SE 3',    fee: 1690, yrs: 2, ded: [['意外損害', 2200]], battery: 3350, repair: '$6,390 ~ $7,190' },
-  { cat: 'Watch', name: 'Apple Watch S12',     fee: 2590, yrs: 2, ded: [['意外損害', 2200]], battery: 3350, repair: '$9,890 ~ $20,190' },
-  { cat: 'Watch', name: 'Apple Watch Ultra 4', fee: 3190, yrs: 2, ded: [['意外損害', 2500]], battery: 3350, repair: '$18,490' },
+  { cat: 'Watch', name: 'Apple Watch SE 3',    fee: 1690, yrs: 2, ded: [['意外損害', 2200]], battery: null, repair: '$6,700 ~ $17,300' },
+  { cat: 'Watch', name: 'Apple Watch S12',     fee: 2590, yrs: 2, ded: [['意外損害', 2200]], battery: null, repair: '$6,700 ~ $17,300' },
+  { cat: 'Watch', name: 'Apple Watch Ultra 4', fee: 3190, yrs: 2, ded: [['意外損害', 2500]], battery: null, repair: '$6,700 ~ $17,300' },
   // 音樂 / 家居（2 年；Apple TV 3 年）
-  { cat: 'AirPods', name: 'AirPods 5th',   fee: 990,  yrs: 2, ded: [['意外損害', 900]], battery: null, repair: '每只 $2,290；有線充電盒 $2,290；無線充電盒 $2,690', jc: 'airpods' },
-  { cat: 'AirPods', name: 'AirPods Pro 3', fee: 1290, yrs: 2, ded: [['意外損害', 900]], battery: null, repair: '每只 $2,690；充電盒 $2,990', jc: 'airpods' },
-  { cat: 'AirPods', name: 'AirPods Max 2', fee: 1990, yrs: 2, ded: [['意外損害', 900]], battery: null, repair: '依原廠報價', jc: 'airpods' },
-  { cat: 'AirPods', name: 'Beats',         fee: 990,  yrs: 2, ded: [['意外損害', 900]], battery: null, repair: '$2,690 ~ $3,390', noJc: true },
-  { cat: 'AirPods', name: 'HomePod',       fee: 1390, yrs: 2, ded: [['意外損害', 1300]], battery: null, repair: '$8,799', noJc: true },
-  { cat: 'AirPods', name: 'HomePod mini',  fee: 590,  yrs: 2, ded: [['意外損害', 500]],  battery: null, repair: '$4,190', noJc: true },
-  { cat: 'AirPods', name: 'Apple TV (4th)', fee: 1390, yrs: 3, ded: [['意外損害', 490]],  battery: null, repair: '$8,290', noJc: true },
+  { cat: 'AirPods', name: 'AirPods 5th',   fee: 990,  yrs: 2, ded: [['意外損害', 990]], battery: null, repair: '$6,700 ~ $17,300', jc: 'airpods' },
+  { cat: 'AirPods', name: 'AirPods Pro 3', fee: 1290, yrs: 2, ded: [['意外損害', 990]], battery: null, repair: '$6,700 ~ $17,300', jc: 'airpods' },
+  { cat: 'AirPods', name: 'AirPods Max 2', fee: 1990, yrs: 2, ded: [['意外損害', 990]], battery: null, repair: '$6,700 ~ $17,300', jc: 'airpods' },
+  { cat: 'AirPods', name: 'HomePod',       fee: 1390, yrs: 2, ded: [['意外損害', 1300]], battery: null, repair: '$2,090 ~ $2,990', noJc: true },
+  { cat: 'AirPods', name: 'HomePod mini 2', fee: 590, yrs: 2, ded: [['意外損害', 500]],  battery: null, repair: '$2,090 ~ $2,990', noJc: true },
+  { cat: 'AirPods', name: 'Apple TV 4K',   fee: 1390, yrs: 3, ded: [['意外損害', 490]],  battery: null, repair: '$2,090 ~ $2,990', noJc: true },
 ];
 const WC_CATS = [['iPhone', '📱 iPhone'], ['iPad', '📲 iPad'], ['Mac', '💻 Mac'], ['Watch', '⌚ Watch'], ['AirPods', '🎧 AirPods / 音樂']];
 
@@ -82,8 +82,8 @@ let WC_JC = {
 
 const wcState = { cat: 'iPhone', model: null, band: null };
 // 網站上傳 AppleCare+/JC 的 PDF 後，伺服器會解析出最新價格；沒有就用上面內建的 2026.11 版
-const WC_BUILTIN_AT = '2026-11-13T17:20:00';   // 內建價格最後人工更新時間（UTC）：2026-11-14 AP.pdf 核對
-let wcInfo = { ac: '2026.11', jc: '2026.11', staleAc: false, staleJc: false };
+const WC_BUILTIN_AT = '2026-12-04T05:30:00';   // 內建價格最後人工更新時間（UTC）：2026-12-04 2960x.pdf（AppleCare+ 2026/12/04 更新）
+let wcInfo = { ac: '2026.12', jc: '2026.11', staleAc: false, staleJc: false };
 async function wcLoadData() {
   try {
     const d = await (await fetch(`${API}/warranty-data`)).json();
